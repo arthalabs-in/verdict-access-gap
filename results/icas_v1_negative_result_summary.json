@@ -1,0 +1,74 @@
+{
+  "status": "trained",
+  "verdict": "icas_not_better_than_abstain",
+  "matching_diagnostics": {
+    "source": "halubench",
+    "n_rows": 1308,
+    "n_pairs": 654,
+    "mean_pair_distance": 0.16898355331363024,
+    "max_pair_distance": 1.8258434795719332,
+    "split_pair_counts": {
+      "calibration": 131,
+      "confirmatory_test": 261,
+      "discovery_dev": 262
+    }
+  },
+  "gate": {
+    "threshold": 0.2191637183224948,
+    "calibration_auroc": 0.8869529747683701,
+    "calibration_auprc": 0.89322578989525
+  },
+  "best_injection_layer": 19,
+  "alpha": 0.7399064898490906,
+  "candidate_layers": [
+    19,
+    18,
+    20
+  ],
+  "calibration_candidates": [
+    {
+      "layer": 19,
+      "answered_false_pass_rate": 0.06870229007633588,
+      "false_fail_rate": 0.09541984732824428,
+      "abstain_answered_false_pass_rate": 0.13934426229508196,
+      "steering_pca_top4": {
+        "explained_variance_ratio_top4": [
+          0.8477767512731055,
+          0.08856376769049502,
+          0.04684552822128676,
+          0.005498592368786601
+        ]
+      }
+    },
+    {
+      "layer": 18,
+      "answered_false_pass_rate": 0.06870229007633588,
+      "false_fail_rate": 0.09923664122137404,
+      "abstain_answered_false_pass_rate": 0.13934426229508196,
+      "steering_pca_top4": {
+        "explained_variance_ratio_top4": [
+          0.9641759737403277,
+          0.023719819376849003,
+          0.00825507164449864,
+          0.0015145366910234489
+        ]
+      }
+    },
+    {
+      "layer": 20,
+      "answered_false_pass_rate": 0.06870229007633588,
+      "false_fail_rate": 0.09541984732824428,
+      "abstain_answered_false_pass_rate": 0.13934426229508196,
+      "steering_pca_top4": {
+        "explained_variance_ratio_top4": [
+          0.908979710665437,
+          0.07726827500952935,
+          0.005377130422228033,
+          0.004315858010635628
+        ]
+      }
+    }
+  ],
+  "mean_entropy_delta_good": -0.005512821953743696,
+  "mean_entropy_delta_bad": -0.014380997978150845
+}

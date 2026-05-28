@@ -1,0 +1,12 @@
+* text=auto eol=lf
+
+*.npz binary
+*.npy binary
+*.pt binary
+*.pth binary
+*.safetensors binary
+*.ckpt binary
+*.pkl binary
+*.pickle binary
+*.onnx binary
+*.bin binary

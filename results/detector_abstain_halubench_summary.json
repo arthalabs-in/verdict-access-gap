@@ -1,0 +1,48 @@
+{
+  "scores_csv": "outputs\\pglac_full_halu_only_v2\\per_input_detector_scores.csv",
+  "n_confirmatory": 522,
+  "baseline_pass_all": {
+    "tau": 1.0,
+    "n": 522,
+    "answered_n": 522,
+    "abstain_n": 0,
+    "coverage": 1.0,
+    "abstain_rate": 0.0,
+    "answered_accuracy": 0.5,
+    "overall_accuracy_counting_abstain_wrong": 0.5,
+    "false_pass_rate": 0.5
+  },
+  "marker_tau": {
+    "tau": 0.219,
+    "n": 522,
+    "answered_n": 238,
+    "abstain_n": 284,
+    "coverage": 0.4559386973180077,
+    "abstain_rate": 0.5440613026819924,
+    "answered_accuracy": 0.8403361344537815,
+    "overall_accuracy_counting_abstain_wrong": 0.3831417624521073,
+    "false_pass_rate": 0.07279693486590039
+  },
+  "best_answered_accuracy": {
+    "tau": 0.24489795918367346,
+    "n": 522.0,
+    "answered_n": 241.0,
+    "abstain_n": 281.0,
+    "coverage": 0.4616858237547893,
+    "abstain_rate": 0.5383141762452107,
+    "answered_accuracy": 0.8423236514522822,
+    "overall_accuracy_counting_abstain_wrong": 0.3888888888888889,
+    "false_pass_rate": 0.07279693486590039
+  },
+  "best_overall_accuracy_counting_abstain_wrong": {
+    "tau": 1.0,
+    "n": 522.0,
+    "answered_n": 522.0,
+    "abstain_n": 0.0,
+    "coverage": 1.0,
+    "abstain_rate": 0.0,
+    "answered_accuracy": 0.5,
+    "overall_accuracy_counting_abstain_wrong": 0.5,
+    "false_pass_rate": 0.5
+  }
+}

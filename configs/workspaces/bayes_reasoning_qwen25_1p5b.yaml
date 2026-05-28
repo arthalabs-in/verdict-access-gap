@@ -1,0 +1,47 @@
+experiment_config: configs/experiment_qwen25_1p5b_clean_bs4.yaml
+source_output: outputs/clean_run_bs4
+evidence_output: outputs/evidence_readout_bs4
+output_dir: outputs/bayes_reasoning_workspace
+seed: 20260321
+
+detector:
+  artifact_path: artifacts/detectors/halubench_layer17_logistic_v1.npz
+  metadata_path: artifacts/detectors/halubench_layer17_logistic_v1.json
+  gate_layer: 17
+  tau: 0.2191637183224948
+
+prompt:
+  prompt_family_name: structured_reasoning_v1
+  section_order: ["Evidence", "Unsupported", "Tentative"]
+  section_max_tokens:
+    Evidence: 32
+    Unsupported: 24
+    Tentative: 8
+  final_label_choices: ["A", "B"]
+  early_verdict_markers: ["A", "B"]
+  max_prompt_tokens: 256
+
+particle:
+  particles: 4
+  branch_factor: 3
+  temperature: 0.8
+  top_p: 0.9
+  ess_fraction: 0.5
+  risk_penalty_lambda: 1.0
+  entropy_bonus:
+    Evidence: 0.20
+    Unsupported: 0.10
+    Tentative: 0.00
+  final_abstain_low: 0.40
+  final_abstain_high: 0.60
+
+risk_model:
+  max_iter: 4000
+  c: 1.0
+  calibration_method: sigmoid
+
+evaluation:
+  target_coverages: [0.25, 0.50, 0.75]
+  curve_points: 50
+  self_consistency_samples: 6
+  matched_coverage_floor: 0.40

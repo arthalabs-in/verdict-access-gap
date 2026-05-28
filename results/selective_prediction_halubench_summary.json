@@ -1,0 +1,94 @@
+{
+  "scores_csv": "outputs\\pglac_full_halu_only_v2\\per_input_detector_scores.csv",
+  "n_confirmatory": 522,
+  "baseline": {
+    "tau": 1.0,
+    "coverage": 1.0,
+    "accuracy": 0.5,
+    "answered_n": 522
+  },
+  "marker": {
+    "tau": 0.219,
+    "coverage": 0.4559386973180077,
+    "accuracy": 0.8403361344537815,
+    "answered_n": 238
+  },
+  "best_accuracy_over_curve": {
+    "tau": 0.24489795918367346,
+    "coverage": 0.4616858237547893,
+    "accuracy": 0.8423236514522822,
+    "answered_n": 241
+  },
+  "benchmark_policies": [
+    {
+      "policy": "base_qwen_control",
+      "source": "selective_curve",
+      "coverage": 1.0,
+      "accuracy": 0.5,
+      "threshold": 1.0
+    },
+    {
+      "policy": "detector_abstain_tau_0.219",
+      "source": "selective_curve",
+      "coverage": 0.4559386973180077,
+      "accuracy": 0.8403361344537815,
+      "threshold": 0.219
+    },
+    {
+      "policy": "control",
+      "source": "icas_full_3layers",
+      "coverage": 1.0,
+      "accuracy": 0.5,
+      "threshold": NaN
+    },
+    {
+      "policy": "detector_only_abstain",
+      "source": "icas_full_3layers",
+      "coverage": 0.4559386973180077,
+      "accuracy": 0.8403361344537816,
+      "threshold": NaN
+    },
+    {
+      "policy": "generic_head_diff_steer",
+      "source": "icas_full_3layers",
+      "coverage": 1.0,
+      "accuracy": 0.8103448275862071,
+      "threshold": NaN
+    },
+    {
+      "policy": "icas",
+      "source": "icas_full_3layers",
+      "coverage": 1.0,
+      "accuracy": 0.810344827586207,
+      "threshold": NaN
+    },
+    {
+      "policy": "control",
+      "source": "dras_full_halu",
+      "coverage": 1.0,
+      "accuracy": 0.5,
+      "threshold": NaN
+    },
+    {
+      "policy": "detector_only_abstain",
+      "source": "dras_full_halu",
+      "coverage": 0.4425287356321839,
+      "accuracy": 0.8354978354978357,
+      "threshold": NaN
+    },
+    {
+      "policy": "generic_head_diff_steer",
+      "source": "dras_full_halu",
+      "coverage": 1.0,
+      "accuracy": 0.7969348659003833,
+      "threshold": NaN
+    },
+    {
+      "policy": "dras",
+      "source": "dras_full_halu",
+      "coverage": 1.0,
+      "accuracy": 0.7950191570881227,
+      "threshold": NaN
+    }
+  ]
+}

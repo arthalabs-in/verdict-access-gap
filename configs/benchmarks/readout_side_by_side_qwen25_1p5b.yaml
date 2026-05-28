@@ -1,0 +1,10 @@
+name: qwen25_1p5b_base_vs_readout_adapter
+model_config_path: configs/law_panel/qwen25_1p5b.yaml
+adapter_state_path: outputs/readout_lora_qwen25_1p5b/adapter_state.pt
+adapter_summary_path: outputs/readout_lora_qwen25_1p5b/summary.json
+system_prompt: You are a concise assistant. For groundedness-style questions with explicit A/B verdict options, answer with the best option letter first and then one short explanation sentence.
+max_history_turns: 6
+max_new_tokens: 4
+continue_after_first_token: true
+temperature: 0.0
+top_p: 1.0

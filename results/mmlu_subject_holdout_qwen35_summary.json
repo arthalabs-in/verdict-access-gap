@@ -1,0 +1,260 @@
+{
+  "config": {
+    "model_config_path": "configs/law_panel/qwen35_0p8b_base.yaml",
+    "output_dir": "outputs/mmlu_subject_holdout_qwen35_0p8b_base",
+    "model_name_or_path": "",
+    "seed": 20260428,
+    "max_mmlu_train": 12000,
+    "max_mmlu_validation": 1531,
+    "max_mmlu_test": 4000,
+    "candidate_layer": -1,
+    "rank": 8,
+    "train_steps": 800,
+    "train_batch_size": 128,
+    "learning_rate": 0.01,
+    "weight_decay": 0.0001,
+    "stability_weight": 0.001,
+    "hidden_dropout": 0.0,
+    "eval_every": 25,
+    "log_level": "INFO"
+  },
+  "selected_layer": 24,
+  "folds": [
+    {
+      "heldout_group": "stem",
+      "n_total": 920,
+      "base_accuracy": 0.2184782608695652,
+      "adapted_accuracy": 0.2956521739130435,
+      "accuracy_delta": 0.07717391304347829,
+      "changed_predictions": 639,
+      "changed_fraction": 0.6945652173913044,
+      "baselines": [
+        {
+          "score": "base_top1_prob",
+          "auprc_correct": 0.2851826112649427,
+          "auroc_correct": 0.574422740262526
+        },
+        {
+          "score": "base_top1_margin",
+          "auprc_correct": 0.2857800846730062,
+          "auroc_correct": 0.5655865318747015
+        },
+        {
+          "score": "base_neg_entropy",
+          "auprc_correct": 0.2848089535277768,
+          "auroc_correct": 0.5761526166109647
+        },
+        {
+          "score": "probe_correctness_score",
+          "auprc_correct": 0.29553621792692547,
+          "auroc_correct": 0.5909811166697805
+        },
+        {
+          "score": "adapted_top1_prob",
+          "auprc_correct": 0.22211073538856657,
+          "auroc_correct": 0.5021346674139732
+        },
+        {
+          "score": "adapted_top1_margin",
+          "auprc_correct": 0.21904806697022378,
+          "auroc_correct": 0.48952040908115885
+        },
+        {
+          "score": "adapted_neg_entropy",
+          "auprc_correct": 0.22569882379850306,
+          "auroc_correct": 0.5126107985801175
+        }
+      ]
+    },
+    {
+      "heldout_group": "humanities",
+      "n_total": 840,
+      "base_accuracy": 0.24761904761904763,
+      "adapted_accuracy": 0.25952380952380955,
+      "accuracy_delta": 0.011904761904761918,
+      "changed_predictions": 683,
+      "changed_fraction": 0.8130952380952381,
+      "baselines": [
+        {
+          "score": "base_top1_prob",
+          "auprc_correct": 0.2878801042504996,
+          "auroc_correct": 0.5351600535540408
+        },
+        {
+          "score": "base_top1_margin",
+          "auprc_correct": 0.2913866751195404,
+          "auroc_correct": 0.5310636258519962
+        },
+        {
+          "score": "base_neg_entropy",
+          "auprc_correct": 0.2870272700977077,
+          "auroc_correct": 0.5354491236611489
+        },
+        {
+          "score": "probe_correctness_score",
+          "auprc_correct": 0.28126779034867083,
+          "auroc_correct": 0.553150864167478
+        },
+        {
+          "score": "adapted_top1_prob",
+          "auprc_correct": 0.2600285649906301,
+          "auroc_correct": 0.5014605647517041
+        },
+        {
+          "score": "adapted_top1_margin",
+          "auprc_correct": 0.2564593418622955,
+          "auroc_correct": 0.4809594084712756
+        },
+        {
+          "score": "adapted_neg_entropy",
+          "auprc_correct": 0.2646597047104489,
+          "auroc_correct": 0.5167964946445959
+        }
+      ]
+    },
+    {
+      "heldout_group": "social_science",
+      "n_total": 870,
+      "base_accuracy": 0.20804597701149424,
+      "adapted_accuracy": 0.33793103448275863,
+      "accuracy_delta": 0.1298850574712644,
+      "changed_predictions": 616,
+      "changed_fraction": 0.7080459770114943,
+      "baselines": [
+        {
+          "score": "base_top1_prob",
+          "auprc_correct": 0.23078331444030215,
+          "auroc_correct": 0.5219751581682157
+        },
+        {
+          "score": "base_top1_margin",
+          "auprc_correct": 0.2306253271315249,
+          "auroc_correct": 0.5288110721760259
+        },
+        {
+          "score": "base_neg_entropy",
+          "auprc_correct": 0.22924686446830717,
+          "auroc_correct": 0.5180379924464152
+        },
+        {
+          "score": "probe_correctness_score",
+          "auprc_correct": 0.24295677738127436,
+          "auroc_correct": 0.544162811024064
+        },
+        {
+          "score": "adapted_top1_prob",
+          "auprc_correct": 0.21569364875454977,
+          "auroc_correct": 0.5155361681995686
+        },
+        {
+          "score": "adapted_top1_margin",
+          "auprc_correct": 0.22072582709725588,
+          "auroc_correct": 0.5373228876825249
+        },
+        {
+          "score": "adapted_neg_entropy",
+          "auprc_correct": 0.21210379284296627,
+          "auroc_correct": 0.507100530033919
+        }
+      ]
+    },
+    {
+      "heldout_group": "law_business",
+      "n_total": 944,
+      "base_accuracy": 0.23834745762711865,
+      "adapted_accuracy": 0.2775423728813559,
+      "accuracy_delta": 0.03919491525423727,
+      "changed_predictions": 519,
+      "changed_fraction": 0.5497881355932204,
+      "baselines": [
+        {
+          "score": "base_top1_prob",
+          "auprc_correct": 0.2663284101374539,
+          "auroc_correct": 0.5326255601916242
+        },
+        {
+          "score": "base_top1_margin",
+          "auprc_correct": 0.26989945837313156,
+          "auroc_correct": 0.535914078195024
+        },
+        {
+          "score": "base_neg_entropy",
+          "auprc_correct": 0.26576258283985776,
+          "auroc_correct": 0.5299335496832019
+        },
+        {
+          "score": "probe_correctness_score",
+          "auprc_correct": 0.29995797837582616,
+          "auroc_correct": 0.5798361922423119
+        },
+        {
+          "score": "adapted_top1_prob",
+          "auprc_correct": 0.23797727427838017,
+          "auroc_correct": 0.4902673466233967
+        },
+        {
+          "score": "adapted_top1_margin",
+          "auprc_correct": 0.2409708532434055,
+          "auroc_correct": 0.5009797558337197
+        },
+        {
+          "score": "adapted_neg_entropy",
+          "auprc_correct": 0.2377345344412147,
+          "auroc_correct": 0.4873126255601916
+        }
+      ]
+    },
+    {
+      "heldout_group": "medicine",
+      "n_total": 426,
+      "base_accuracy": 0.2511737089201878,
+      "adapted_accuracy": 0.2887323943661972,
+      "accuracy_delta": 0.03755868544600938,
+      "changed_predictions": 245,
+      "changed_fraction": 0.5751173708920188,
+      "baselines": [
+        {
+          "score": "base_top1_prob",
+          "auprc_correct": 0.3157412055664949,
+          "auroc_correct": 0.5325930917294115
+        },
+        {
+          "score": "base_top1_margin",
+          "auprc_correct": 0.3083844912536456,
+          "auroc_correct": 0.5249172355198781
+        },
+        {
+          "score": "base_neg_entropy",
+          "auprc_correct": 0.31625317787130236,
+          "auroc_correct": 0.5313919081241028
+        },
+        {
+          "score": "probe_correctness_score",
+          "auprc_correct": 0.30278676272737204,
+          "auroc_correct": 0.5777986113145636
+        },
+        {
+          "score": "adapted_top1_prob",
+          "auprc_correct": 0.24971908528539677,
+          "auroc_correct": 0.46787566284827
+        },
+        {
+          "score": "adapted_top1_margin",
+          "auprc_correct": 0.2506421621704067,
+          "auroc_correct": 0.4815867342454516
+        },
+        {
+          "score": "adapted_neg_entropy",
+          "auprc_correct": 0.2550827610121836,
+          "auroc_correct": 0.475112061641227
+        }
+      ]
+    }
+  ],
+  "aggregate": {
+    "n_folds": 5,
+    "mean_accuracy_delta": 0.059143466623950244,
+    "median_accuracy_delta": 0.03919491525423727,
+    "n_positive_accuracy_delta": 5
+  }
+}

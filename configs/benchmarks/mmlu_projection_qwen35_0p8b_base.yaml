@@ -1,0 +1,23 @@
+experiment_name: mmlu_projection_qwen35_0p8b_base
+model_config: configs/law_panel/qwen35_0p8b_base.yaml
+correctness_config: configs/benchmarks/correctness_access_qwen35_0p8b_base.yaml
+probe_summary_path: outputs/correctness_access_qwen35_0p8b_base/summary.json
+output_dir: outputs/mmlu_projection_qwen35_0p8b_base
+
+seed: 20260420
+max_mmlu_train: 12000
+max_mmlu_validation: 1531
+max_mmlu_test: 4000
+max_mmlu_pro_validation: 4000
+max_mmlu_pro_test: 4000
+mmlu_pro_train_fraction: 0.8
+
+rank: 8
+train_steps: 1500
+batch_size: 128
+learning_rate: 0.01
+weight_decay: 0.0001
+stability_weight: 0.001
+hidden_dropout: 0.0
+eval_every: 25
+log_level: INFO

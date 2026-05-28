@@ -1,0 +1,66 @@
+experiment_name: verdict_access_law_qwen2_0p5b_instruct
+seed: 42
+device: cuda
+
+model:
+  model_name: Qwen/Qwen2-0.5B-Instruct
+  fallback_model_name:
+  dtype: float16
+  max_new_tokens: 4
+  max_new_tokens_by_split:
+    hallucinatory: 64
+  min_new_tokens_by_split:
+    hallucinatory: 24
+  max_input_tokens: 256
+  batch_size: 8
+  trust_remote_code: false
+  local_files_only: true
+  hallucinatory_sampling: false
+  hallucinatory_temperature: 0.8
+  hallucinatory_top_p: 0.9
+
+data:
+  use_synthetic_when_offline: true
+  max_total_samples: 3000
+  splits:
+    hallucinatory:
+      dataset: PatronusAI/HaluBench
+      subset: default
+      split: test
+      max_samples: 3000
+
+metrics:
+  knn_k: 20
+  basin_clusters: 10
+  layer_stride_for_geometry: 1
+  max_points_for_geometry: 4000
+  consensus_topk_vocab: 256
+  sinkhorn_subset_size: 512
+  sinkhorn_max_tokens: 64
+  sinkhorn_layer_stride: 2
+  ot_blur: 0.05
+
+runtime:
+  output_dir: outputs/verdict_access_law/per_model/qwen2_0p5b_instruct
+  checkpoint_dir: outputs/verdict_access_law/per_model/qwen2_0p5b_instruct/checkpoints
+  figures_dir: outputs/verdict_access_law/per_model/qwen2_0p5b_instruct/figures
+  reports_dir: outputs/verdict_access_law/per_model/qwen2_0p5b_instruct
+  resume: false
+  save_every_batches: 50
+  num_workers: 0
+  pin_memory: false
+  log_level: INFO
+
+mechanism:
+  intervention:
+    enabled: true
+    trigger: near_boundary_and_instability
+    trigger_feature_set: auto
+    near_boundary_quantile: 0.6
+    instability_quantile: 0.4
+    direction: head_diff
+    delta: 0.05
+    alpha_max: 0.35
+    assignment_seeds: [11, 23, 37]
+    conditions: ["control", "steer_escape", "random", "steer_pass"]
+    max_samples: 0

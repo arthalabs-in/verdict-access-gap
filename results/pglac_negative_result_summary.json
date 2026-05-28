@@ -1,0 +1,32 @@
+{
+  "status": "editor_underidentified",
+  "matching_diagnostics": {
+    "halubench": {
+      "source": "halubench",
+      "n_rows": 1308,
+      "n_pairs": 654,
+      "mean_pair_distance": 0.16898355331363024,
+      "max_pair_distance": 1.8258434795719332,
+      "split_pair_counts": {
+        "calibration": 131,
+        "confirmatory_test": 261,
+        "discovery_dev": 262
+      }
+    },
+    "ragtruth": {
+      "source": "ragtruth",
+      "enabled": false
+    }
+  },
+  "precheck": {
+    "status": "editor_underidentified",
+    "eligible_layers": [],
+    "selected_ranks": {},
+    "valid_rows": 0
+  },
+  "gate": {
+    "threshold": 0.2191637183224948,
+    "calibration_auroc": 0.8869529747683701,
+    "calibration_auprc": 0.89322578989525
+  }
+}

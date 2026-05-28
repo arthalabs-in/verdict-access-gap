@@ -1,0 +1,28 @@
+experiment_config: configs/experiment_qwen25_1p5b_clean_bs4.yaml
+source_output: outputs/clean_run_bs4
+evidence_output: outputs/evidence_readout_bs4
+output_dir: outputs/selective_prediction_stronger_suite
+seed: 20260314
+curve_points: 50
+max_trace_tokens: 8
+matched_logprob_bins: 6
+semantic_samples: 6
+semantic_temperature: 0.8
+semantic_top_p: 0.95
+domain_min_train: 16
+domain_min_test: 8
+cross_model_max_samples: 300
+detector:
+  artifact_path: artifacts/detectors/halubench_layer17_logistic_v1.npz
+  metadata_path: artifacts/detectors/halubench_layer17_logistic_v1.json
+  gate_layer: 17
+  tau: 3.4087951905625857e-10
+cross_model:
+- name: qwen2_1p5b
+  config_path: configs/law_panel/qwen2_1p5b.yaml
+- name: qwen25_0p5b
+  config_path: configs/law_panel/qwen25_0p5b.yaml
+- name: qwen2_0p5b
+  config_path: configs/law_panel/qwen2_0p5b.yaml
+- name: tinyllama_1p1b_chat
+  config_path: configs/law_panel/tinyllama_1p1b_chat.yaml

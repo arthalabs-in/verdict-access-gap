@@ -1,0 +1,105 @@
+{
+  "status": "trained",
+  "version": "v2_headgroup",
+  "verdict": "icas_v2_not_better_than_abstain",
+  "matching_diagnostics": {
+    "source": "halubench",
+    "n_rows": 1308,
+    "n_pairs": 654,
+    "mean_pair_distance": 0.16898355331363024,
+    "max_pair_distance": 1.8258434795719332,
+    "split_pair_counts": {
+      "calibration": 131,
+      "confirmatory_test": 261,
+      "discovery_dev": 262
+    }
+  },
+  "gate": {
+    "threshold": 0.2191637183224948,
+    "calibration_auroc": 0.8869529747683701,
+    "calibration_auprc": 0.89322578989525
+  },
+  "target_heads": [
+    {
+      "layer": 19,
+      "head": 4
+    },
+    {
+      "layer": 21,
+      "head": 11
+    },
+    {
+      "layer": 22,
+      "head": 3
+    }
+  ],
+  "alphas": {
+    "19:4": 0.7399889826774597,
+    "21:11": 0.7399827837944031,
+    "22:3": 0.7399324774742126
+  },
+  "calibration_summary": [
+    {
+      "condition": "control",
+      "n": 262,
+      "answered_n": 262,
+      "abstain_n": 0,
+      "false_pass_rate": 0.5,
+      "false_fail_rate": 0.0,
+      "answered_false_pass_rate": 0.5,
+      "mean_entropy": 0.5958778262138367
+    },
+    {
+      "condition": "detector_only_abstain",
+      "n": 262,
+      "answered_n": 122,
+      "abstain_n": 140,
+      "false_pass_rate": 0.0648854961832061,
+      "false_fail_rate": 0.0,
+      "answered_false_pass_rate": 0.13934426229508196,
+      "mean_entropy": 0.5958778262138367
+    },
+    {
+      "condition": "generic_head_diff_steer",
+      "n": 262,
+      "answered_n": 262,
+      "abstain_n": 0,
+      "false_pass_rate": 0.0648854961832061,
+      "false_fail_rate": 0.09923664122137404,
+      "answered_false_pass_rate": 0.0648854961832061,
+      "mean_entropy": 0.6446659564971924
+    },
+    {
+      "condition": "icas_v2",
+      "n": 262,
+      "answered_n": 262,
+      "abstain_n": 0,
+      "false_pass_rate": 0.08015267175572519,
+      "false_fail_rate": 0.0916030534351145,
+      "answered_false_pass_rate": 0.08015267175572519,
+      "mean_entropy": 0.5926638245582581
+    }
+  ],
+  "per_head_steering_pca": {
+    "19:4": [
+      0.9924849147539441,
+      0.005704845499804063,
+      0.001293038327662886,
+      0.0004221159865718164
+    ],
+    "21:11": [
+      0.9905564221845663,
+      0.006981730357806104,
+      0.0016953733083151388,
+      0.0005357630132458706
+    ],
+    "22:3": [
+      0.99228012006122,
+      0.004544436212421692,
+      0.002506276355976345,
+      0.00038655511533184657
+    ]
+  },
+  "mean_entropy_delta_good": -0.0007001647027209401,
+  "mean_entropy_delta_bad": -0.0057191504165530205
+}

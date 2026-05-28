@@ -1,0 +1,64 @@
+# Python bytecode and tool caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual environments and local environment files
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.*
+!.env.example
+
+# OS and editor scratch
+.DS_Store
+Thumbs.db
+*.lnk
+.vscode/
+.idea/
+
+# Generated experiment outputs and heavyweight model artifacts
+outputs/
+tmp/
+checkpoints/
+runs/
+wandb/
+mlruns/
+*.npz
+*.npy
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.pkl
+*.pickle
+*.onnx
+*.bin
+
+# Keep the tiny frozen detector used by public configs.
+!artifacts/
+!artifacts/detectors/
+!artifacts/detectors/halubench_layer17_logistic_v1.json
+!artifacts/detectors/halubench_layer17_logistic_v1.npz
+
+# Downloaded/generated datasets
+data/domain_adaptation/
+data/**/*.jsonl
+*.jsonl
+!scripts/fixtures/*.jsonl
+
+# Third-party or nested cloned repositories
+external/
+
+# Local agent planning transcripts
+docs/superpowers/
+
+# Local scratch files
+tmp_*.txt
+test.java

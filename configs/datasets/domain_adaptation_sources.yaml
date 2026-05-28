@@ -1,0 +1,24 @@
+output_root: data/domain_adaptation
+hf_cache_dir: data/domain_adaptation/.hf_cache
+
+datasets:
+  - name: instruct_ultrachat_200k
+    repo_id: HuggingFaceH4/ultrachat_200k
+    domain: instruct
+    preferred_splits:
+      - train_sft
+      - test_sft
+
+  - name: science_sciq
+    repo_id: allenai/sciq
+    domain: science
+    preferred_splits:
+      - train
+      - validation
+      - test
+
+  - name: code_magicoder_oss_instruct_75k
+    repo_id: ise-uiuc/Magicoder-OSS-Instruct-75K
+    domain: code
+    preferred_splits:
+      - train

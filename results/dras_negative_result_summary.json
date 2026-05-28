@@ -1,0 +1,27 @@
+{
+  "status": "trained",
+  "version": "dras_v1",
+  "verdict": "dras_not_better_than_abstain",
+  "matching_diagnostics": {
+    "source": "halubench",
+    "n_rows": 1308,
+    "n_pairs": 654,
+    "mean_pair_distance": 0.16898355331363024,
+    "max_pair_distance": 1.8258434795719332,
+    "split_pair_counts": {
+      "calibration": 131,
+      "confirmatory_test": 261,
+      "discovery_dev": 262
+    }
+  },
+  "gate": {
+    "threshold": 0.19340699814073864,
+    "calibration_auroc": 0.8886428529805955,
+    "calibration_auprc": 0.8946542530375149
+  },
+  "rank": 2,
+  "active_layer_start": 3,
+  "active_layer_end": 27,
+  "mean_entropy_delta_good": 0.00014870571612846106,
+  "mean_entropy_delta_bad": -0.00014443849795497954
+}

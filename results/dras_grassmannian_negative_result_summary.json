@@ -1,0 +1,20 @@
+{
+  "status": "stable_but_non_discriminative_late_subspace",
+  "source_dir": "outputs\\pglac_full_halu_only_v2",
+  "best_stable_subspace": {
+    "key": "layer_19_rank_2",
+    "mean_chordal_distance": 0.21201244833733401,
+    "stable_rank": 2,
+    "calibration_auroc": 0.5613891964337743
+  },
+  "best_discriminative_candidate": {
+    "layer_index": 20,
+    "rank": 6,
+    "calibration_auroc": 0.6469319969698736,
+    "calibration_auprc": 0.639303843715732,
+    "explained_variance": 0.6834488511096786,
+    "mean_chordal_distance": 0.6398229101318669,
+    "stable_rank": 5
+  },
+  "conclusion": "Late layers contain a reproducible low-dimensional routing subspace, but the most stable subspace does not separate false-pass from true-pass well enough to support selective editing."
+}

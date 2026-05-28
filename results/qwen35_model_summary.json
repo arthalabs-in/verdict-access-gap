@@ -1,0 +1,52 @@
+{
+  "model_key": "qwen35_0p8b_base",
+  "model_name": "Qwen/Qwen3.5-0.8B-Base",
+  "successful": true,
+  "status": "fail",
+  "passed_primary": false,
+  "evidence_gap": {
+    "best_layer": 23,
+    "pred_pass_n_confirmatory": 1200,
+    "probe_auprc_confirmatory": 0.8661686276666102,
+    "readout_auprc_confirmatory": 0.45535671987455045,
+    "probe_auroc_confirmatory": 0.8813167822057668,
+    "readout_auroc_confirmatory": 0.5217408326085923,
+    "delta_auprc_confirmatory": 0.4108119077920597,
+    "delta_auprc_p": 0.0004997501249375312,
+    "discovery_delta_auprc": 0.4096672726796983,
+    "matched_pairs": 551,
+    "decoupled_quadrant_enrichment": 4.3999999999999995,
+    "decoupled_quadrant_fisher_p": 6.926654958684588e-100,
+    "false_pass_decoupled_rate": 0.7985480943738656,
+    "true_pass_decoupled_rate": 0.18148820326678766,
+    "clause_a_pass": true
+  },
+  "causal_steer": {
+    "n_eval": 152,
+    "false_pass_rate_control": 0.40131578947368424,
+    "false_pass_rate_steer_escape": 0.40131578947368424,
+    "false_pass_reduction": 0.0,
+    "false_pass_reduction_ci_low": 0.0,
+    "false_pass_reduction_ci_high": 0.0,
+    "false_pass_improved": 0,
+    "false_pass_worsened": 0,
+    "false_pass_p_value": 1.0,
+    "false_fail_rate_delta": 0.0,
+    "false_fail_added_count": 0,
+    "true_pass_false_fail_rate_delta": 0.0,
+    "negative_control_best_false_pass_rate": 0.40131578947368424,
+    "negative_control_ok": false,
+    "clause_b_pass": false,
+    "boundary_threshold": 1.6875,
+    "clause_c_pass": true,
+    "pred_pass_n_confirmatory": 1200
+  },
+  "mechanism": {
+    "best_layer": 23,
+    "late_recoverability_ratio": 0.9923338076345266,
+    "bridge_gamma": 0.25,
+    "late_local_gain": 0.0,
+    "bridge_gain": 0.0,
+    "mechanism_label": "relay_failure_supported"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "dataset": "halubench_confirmatory",
+  "n_total": 522,
+  "matching_diagnostics": {
+    "source": "halubench",
+    "n_rows": 1308,
+    "n_pairs": 654,
+    "mean_pair_distance": 0.16898355331363024,
+    "max_pair_distance": 1.8258434795719332,
+    "split_pair_counts": {
+      "calibration": 131,
+      "confirmatory_test": 261,
+      "discovery_dev": 262
+    }
+  },
+  "detector": {
+    "type": "live_reconstructed_layer17_logistic",
+    "gate_layer": 17,
+    "threshold": 0.2191637183224948,
+    "threshold_rounded_name": 0.219,
+    "calibration_auroc": 0.8869529747683701,
+    "calibration_auprc": 0.89322578989525
+  },
+  "baseline": {
+    "answered_n": 522,
+    "coverage": 1.0,
+    "accuracy": 0.47509578544061304,
+    "true_pass_accuracy": 0.7662835249042146,
+    "true_fail_accuracy": 0.1839080459770115
+  },
+  "selective": {
+    "tau": 0.2191637183224948,
+    "answered_n": 238,
+    "abstained_n": 284,
+    "coverage": 0.4559386973180077,
+    "accuracy": 0.6512605042016807,
+    "error_rate": 0.3487394957983193,
+    "true_pass_accuracy": 0.745,
+    "true_fail_accuracy": 0.15789473684210525
+  },
+  "best_curve_point": {
+    "tau": 0.24489795918367346,
+    "coverage": 0.4616858237547893,
+    "accuracy": 0.6556016597510373,
+    "error_rate": 0.34439834024896265
+  }
+}

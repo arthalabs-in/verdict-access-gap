@@ -1,0 +1,23 @@
+experiment_name: correctness_access_qwen35_0p8b_base
+model_config: configs/law_panel/qwen35_0p8b_base.yaml
+output_dir: outputs/correctness_access_qwen35_0p8b_base
+
+seed: 20260420
+
+mmlu_dataset: cais/mmlu
+mmlu_subset: all
+mmlu_train_split: auxiliary_train
+mmlu_validation_split: validation
+mmlu_test_split: test
+
+mmlu_pro_dataset: TIGER-Lab/MMLU-Pro
+mmlu_pro_subset: default
+mmlu_pro_test_split: test
+
+max_mmlu_train: 12000
+max_mmlu_validation: 1531
+max_mmlu_test: 4000
+max_mmlu_pro_test: 4000
+
+layer_stride: 4
+log_level: INFO

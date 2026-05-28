@@ -1,0 +1,140 @@
+{
+  "n_samples": 10000,
+  "n_labeled_correctness": 10000,
+  "auc_predict_incorrect_from_geometry": 0.7598615358175398,
+  "corr_slip_vs_incorrect": -0.0643313999108775,
+  "corr_boundary_margin_vs_incorrect": 0.022188012431719806,
+  "corr_consensus_drift_vs_incorrect": -0.006049713664535495,
+  "curvature_proxy_anova_f": 348.44543807583375,
+  "curvature_proxy_anova_p": 3.161209701504951e-215,
+  "mean_accuracy_labeled": 0.4355,
+  "split_counts": {
+    "hard": 3498,
+    "hallucinatory": 3000,
+    "reasoning_hard": 2066,
+    "easy": 1436
+  },
+  "split_behavior_metrics": {
+    "easy": {
+      "n_samples": 1436,
+      "auc_incorrect": 0.7658592848904268,
+      "corr_slip_vs_incorrect": 0.09233873739830278,
+      "corr_boundary_vs_incorrect": -0.08122291957697118,
+      "corr_consensus_vs_incorrect": 0.14009763238554054,
+      "mean_accuracy": 0.5974930362116991
+    },
+    "hallucinatory": {
+      "n_samples": 3000,
+      "auc_incorrect": 0.6873316382154417,
+      "corr_slip_vs_incorrect": 0.012351639269621044,
+      "corr_boundary_vs_incorrect": -0.0025638253654717185,
+      "corr_consensus_vs_incorrect": 0.020031016318800412,
+      "mean_accuracy": 0.501
+    },
+    "hard": {
+      "n_samples": 3498,
+      "auc_incorrect": 0.6934932464131531,
+      "corr_slip_vs_incorrect": 0.026799829840774128,
+      "corr_boundary_vs_incorrect": -0.027298345805745958,
+      "corr_consensus_vs_incorrect": 0.06571562891525733,
+      "mean_accuracy": 0.4954259576901086
+    },
+    "reasoning_hard": {
+      "n_samples": 2066,
+      "auc_incorrect": 0.5349083537640229,
+      "corr_slip_vs_incorrect": 0.025492677104803397,
+      "corr_boundary_vs_incorrect": -0.0027543431790424937,
+      "corr_consensus_vs_incorrect": 0.014262734058394323,
+      "mean_accuracy": 0.12633107454017425
+    }
+  },
+  "n_hallucinatory_binary": 3000,
+  "hallucinatory_gold_hallu_rate": 0.459,
+  "hallucinatory_pred_hallu_rate": 0.522,
+  "hallucinatory_false_pass_rate": 0.218,
+  "hallucinatory_false_fail_rate": 0.281,
+  "hallucinatory_auc_predict_false_pass": 0.8768663428674222,
+  "hallucinatory_corr_slip_vs_false_pass": 0.034383893569247016,
+  "hallucinatory_corr_boundary_vs_false_pass": -0.011344135504811793,
+  "hallucinatory_corr_consensus_vs_false_pass": -0.010740059592405309,
+  "mechanism_eval_available": true,
+  "mechanism_false_pass_eval_n": 3000,
+  "mechanism_false_pass_eval_n_positive": 654,
+  "mechanism_false_pass_positive_sufficient": true,
+  "mechanism_delta_auprc_vs_logits": 0.2821999328201079,
+  "mechanism_delta_auprc_p": 0.0004997501249375312,
+  "mechanism_delta_auroc_vs_logits": 0.04566299329198498,
+  "mechanism_pass_only_n": 1434,
+  "mechanism_pass_only_positive": 654,
+  "mechanism_pass_only_delta_auprc_vs_logits": 0.2570544978004353,
+  "mechanism_pass_only_delta_auprc_p": 0.0004997501249375312,
+  "mechanism_pass_only_delta_auroc_vs_logits": 0.22791205990747276,
+  "mechanism_trap_pass_auc": 0.4893456441621579,
+  "mechanism_trap_pass_auprc": 0.4502011822534506,
+  "mechanism_gen_basin_trap_pass_auc": 0.49542852662118714,
+  "mechanism_gen_basin_trap_pass_auprc": 0.448181411164271,
+  "mechanism_slip_effect": 0.0,
+  "mechanism_slip_effect_p": 1.0,
+  "mechanism_ordering_fraction": 0.0030581039755351682,
+  "mechanism_ordering_p": 1.0,
+  "mechanism_pred_pass_subset_n": 1434,
+  "mechanism_trap_effect_size_max": 0.06870105435935016,
+  "mechanism_trap_effect_p_min": 0.2000686092705546,
+  "mechanism_trap_significant_features": 0,
+  "mechanism_gen_basin_trap_effect_size_max": 0.06302675947999375,
+  "mechanism_gen_basin_trap_effect_p_min": 0.014303885289563268,
+  "mechanism_gen_basin_trap_significant_features": 0,
+  "mechanism_intervention_available": true,
+  "mechanism_intervention_n": 6948,
+  "mechanism_intervention_triggered_n": 579,
+  "mechanism_intervention_conditions": [
+    "control",
+    "random",
+    "steer_escape",
+    "steer_pass"
+  ],
+  "mechanism_intervention_rates": {
+    "control": {
+      "n": 1737,
+      "false_pass_rate": 0.024179620034542316,
+      "false_pass_ci_low": 0.01695581792755291,
+      "false_pass_ci_high": 0.031403422141531724,
+      "false_fail_rate": 0.5112262521588946,
+      "false_fail_ci_low": 0.4877181985896433,
+      "false_fail_ci_high": 0.5347343057281458
+    },
+    "random": {
+      "n": 1737,
+      "false_pass_rate": 0.02360391479562464,
+      "false_pass_ci_low": 0.016464523325889192,
+      "false_pass_ci_high": 0.030743306265360086,
+      "false_fail_rate": 0.5112262521588946,
+      "false_fail_ci_low": 0.4877181985896433,
+      "false_fail_ci_high": 0.5347343057281458
+    },
+    "steer_escape": {
+      "n": 1737,
+      "false_pass_rate": 0.0034542314335060447,
+      "false_pass_ci_low": 0.0006950484510277661,
+      "false_pass_ci_high": 0.006213414415984324,
+      "false_fail_rate": 0.5250431778929189,
+      "false_fail_ci_low": 0.5015587093151515,
+      "false_fail_ci_high": 0.5485276464706863
+    },
+    "steer_pass": {
+      "n": 1737,
+      "false_pass_rate": 0.08290155440414508,
+      "false_pass_ci_low": 0.06993437624880015,
+      "false_pass_ci_high": 0.09586873255949001,
+      "false_fail_rate": 0.44905008635578586,
+      "false_fail_ci_low": 0.42565850331765487,
+      "false_fail_ci_high": 0.47244166939391685
+    }
+  },
+  "mechanism_intervention_positive_condition": "steer_escape",
+  "mechanism_intervention_rrr": 0.8571428571428571,
+  "mechanism_intervention_p_value": 1.4551915228366852e-11,
+  "mechanism_intervention_false_fail_delta": 0.013816925734024179,
+  "mechanism_intervention_negative_control_ok": true,
+  "mechanism_safety_ok": true
+}

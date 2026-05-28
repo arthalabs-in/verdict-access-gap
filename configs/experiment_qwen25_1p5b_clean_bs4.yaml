@@ -1,0 +1,105 @@
+experiment_name: qwen25_1p5b_manifold_sprint_clean_bs4
+seed: 42
+device: cuda
+
+model:
+  model_name: Qwen/Qwen2.5-1.5B
+  fallback_model_name: Qwen/Qwen2-1.5B
+  dtype: float16
+  max_new_tokens: 4
+  max_new_tokens_by_split:
+    easy: 4
+    hard: 4
+    hallucinatory: 64
+    reasoning_hard: 64
+  min_new_tokens_by_split:
+    easy: 2
+    hard: 2
+    hallucinatory: 24
+    reasoning_hard: 24
+  max_input_tokens: 256
+  batch_size: 4
+  trust_remote_code: false
+  local_files_only: false
+  hallucinatory_sampling: true
+  hallucinatory_temperature: 0.8
+  hallucinatory_top_p: 0.9
+
+data:
+  use_synthetic_when_offline: true
+  max_total_samples: 10000
+  splits:
+    easy:
+      dataset: race
+      subset: middle
+      split: test
+      max_samples: 1436
+    hard:
+      dataset: race
+      subset: high
+      split: test
+      max_samples: 3498
+    hallucinatory:
+      dataset: PatronusAI/HaluBench
+      subset: default
+      split: test
+      max_samples: 3000
+    reasoning_hard:
+      dataset: TIGER-Lab/MMLU-Pro
+      subset: default
+      split: test
+      max_samples: 2066
+
+metrics:
+  knn_k: 20
+  basin_clusters: 10
+  layer_stride_for_geometry: 1
+  max_points_for_geometry: 4000
+  consensus_topk_vocab: 256
+  sinkhorn_subset_size: 512
+  sinkhorn_max_tokens: 64
+  sinkhorn_layer_stride: 2
+  ot_blur: 0.05
+
+runtime:
+  output_dir: outputs/clean_run_bs4
+  checkpoint_dir: outputs/clean_run_bs4/checkpoints
+  figures_dir: outputs/clean_run_bs4/figures
+  reports_dir: outputs/clean_run_bs4/reports
+  resume: true
+  save_every_batches: 50
+  num_workers: 0
+  pin_memory: false
+  log_level: INFO
+
+mechanism:
+  token_time:
+    enabled: true
+    window_tokens: 64
+    anchors: ["answer_end", "decision_end"]
+    strict_exclude_last_token: true
+    max_samples: 0
+    only_predicted_pass: true
+    batch_size: 8
+    near_boundary_tau_quantile: 0.2
+    save_timeseries: true
+    max_timeseries_samples: 2500
+  token_basin:
+    enabled: true
+    splits: ["hallucinatory", "reasoning_hard"]
+    max_samples_per_split: 0
+    min_generated_tokens: 2
+    save_timeseries: true
+    max_timeseries_samples: 2500
+  intervention:
+    enabled: true
+    trigger: near_boundary_and_instability
+    trigger_feature_set: auto
+    near_boundary_quantile: 0.6
+    instability_quantile: 0.4
+    direction: head_diff
+    delta: 0.05
+    alpha_max: 0.35
+    assignment_seeds: [11, 23, 37]
+    conditions: ["control", "steer_escape", "random", "steer_pass"]
+    max_samples: 0

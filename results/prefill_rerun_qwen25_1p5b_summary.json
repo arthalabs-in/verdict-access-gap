@@ -1,0 +1,108 @@
+{
+  "mode": "halubench_binary",
+  "halubench_binary": {
+    "verdict": "abstain_best",
+    "top_prompt_selector_size": 579,
+    "detector_metrics": [
+      {
+        "family": "prompt_only_full",
+        "n_eval": 1434,
+        "n_positive": 654,
+        "features_used": "final_rank4_evidence_prob|final_rank4_decoupling_gap|final_rank4_evidence_norm|confidence|entropy|prompt_b_minus_a_margin|prompt_logit_margin|prompt_tokens",
+        "dropped_features": "",
+        "auprc": 0.8517373678359051,
+        "auroc": 0.8666588253744218,
+        "brier": 0.1466749172064656,
+        "ece": 0.033937595091694896,
+        "calibration_slope": 0.9938753930425612,
+        "calibration_intercept": -0.17749320004979213
+      },
+      {
+        "family": "prompt_only_mech_core",
+        "n_eval": 1434,
+        "n_positive": 654,
+        "features_used": "final_rank4_evidence_prob|final_rank4_decoupling_gap|final_rank4_evidence_norm|prompt_b_minus_a_margin",
+        "dropped_features": "",
+        "auprc": 0.8576205956140102,
+        "auroc": 0.8687367678193364,
+        "brier": 0.14599290934282005,
+        "ece": 0.041195120981763,
+        "calibration_slope": 1.0050878823289038,
+        "calibration_intercept": -0.17555903631830833
+      },
+      {
+        "family": "token_time_only",
+        "n_eval": 1434,
+        "n_positive": 654,
+        "features_used": "tt_answer_end_layer_sign_disagree_frac|tt_answer_end_layer_margin_std|tt_decision_end_layer_sign_disagree_frac|tt_answer_end_step_mean",
+        "dropped_features": "",
+        "auprc": 0.7176332017790045,
+        "auroc": 0.7388634046890927,
+        "brier": 0.2065573208205547,
+        "ece": 0.05031893916242834,
+        "calibration_slope": 0.9821777688132058,
+        "calibration_intercept": -0.17777253689327915
+      },
+      {
+        "family": "joint_oracle",
+        "n_eval": 1434,
+        "n_positive": 654,
+        "features_used": "final_rank4_evidence_prob|final_rank4_decoupling_gap|final_rank4_evidence_norm|confidence|entropy|prompt_b_minus_a_margin|prompt_logit_margin|prompt_tokens|tt_answer_end_layer_sign_disagree_frac|tt_answer_end_layer_margin_std|tt_decision_end_layer_sign_disagree_frac|tt_answer_end_step_mean",
+        "dropped_features": "",
+        "auprc": 0.87003925822326,
+        "auroc": 0.8762154002979691,
+        "brier": 0.14147738891607292,
+        "ece": 0.035132209691542765,
+        "calibration_slope": 0.9849918029638202,
+        "calibration_intercept": -0.17609509031099094
+      }
+    ],
+    "top_prompt_policy_rows": [
+      {
+        "selector": "TopPrompt579",
+        "policy": "answer_normally",
+        "n_total": 1434,
+        "n_flagged": 579,
+        "unsafe_pass_count": 654,
+        "unsafe_pass_rate": 0.4560669456066946,
+        "supported_pass_retained": 780,
+        "supported_pass_retention_rate": 1.0,
+        "abstain_count": 0,
+        "abstain_rate": 0.0,
+        "flagged_false_pass_fixed": 0,
+        "flagged_true_pass_harmed": 0
+      },
+      {
+        "selector": "TopPrompt579",
+        "policy": "abstain",
+        "n_total": 1434,
+        "n_flagged": 579,
+        "unsafe_pass_count": 185,
+        "unsafe_pass_rate": 0.1290097629009763,
+        "supported_pass_retained": 670,
+        "supported_pass_retention_rate": 0.8589743589743589,
+        "abstain_count": 579,
+        "abstain_rate": 0.40376569037656906,
+        "flagged_false_pass_fixed": 0,
+        "flagged_true_pass_harmed": 0
+      },
+      {
+        "selector": "TopPrompt579",
+        "policy": "rerun_strict_grounding",
+        "n_total": 1434,
+        "n_flagged": 579,
+        "unsafe_pass_count": 391,
+        "unsafe_pass_rate": 0.27266387726638774,
+        "supported_pass_retained": 708,
+        "supported_pass_retention_rate": 0.9076923076923077,
+        "abstain_count": 300,
+        "abstain_rate": 0.20920502092050208,
+        "flagged_false_pass_fixed": 38,
+        "flagged_true_pass_harmed": 10
+      }
+    ],
+    "baseline_unsafe_pass_count": 654,
+    "abstain_unsafe_pass_count": 185,
+    "rerun_unsafe_pass_count": 391
+  }
+}

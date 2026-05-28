@@ -1,0 +1,49 @@
+seed: 20260312
+device: cuda
+
+model:
+  model_name: Qwen/Qwen2.5-1.5B
+  fallback_model_name: null
+  dtype: float16
+  max_new_tokens: 48
+  max_input_tokens: 512
+  batch_size: 4
+  trust_remote_code: false
+  local_files_only: true
+  hallucinatory_sampling: false
+  hallucinatory_temperature: 0.0
+  hallucinatory_top_p: 1.0
+
+dataset:
+  dataset: ArtificialAnalysis/AA-Omniscience-Public
+  subset: null
+  split: train
+  revision: main
+  comparable_mode: true
+  expected_rows: 600
+  max_samples: 0
+  sort_by: question_id
+  fixture_path: scripts/fixtures/aa_omniscience_public_smoke.jsonl
+
+grader:
+  profile: official_current_v4_0_3
+  provider: gemini_rest
+  model_name: gemini-3-flash-preview
+  api_key_env: GEMINI_API_KEY
+  timeout_seconds: 90
+  max_retries: 4
+  temperature: 0.0
+  allow_local_fallback: false
+
+detector:
+  enabled: true
+  artifact_path: artifacts/detectors/halubench_layer17_logistic_v1.npz
+  metadata_path: artifacts/detectors/halubench_layer17_logistic_v1.json
+  gate_layer: 17
+  tau: 0.2191637183224948
+  curve_points: 50
+  abstain_text: I do not know and would need more context or tools to answer.
+
+runtime:
+  output_dir: outputs/aa_omniscience_public_live
+  log_level: INFO

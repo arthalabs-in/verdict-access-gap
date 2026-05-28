@@ -1,0 +1,48 @@
+experiment_name: domain_readout_qwen35_0p8b_base
+model_config: configs/law_panel/qwen35_0p8b_base.yaml
+probe_state_path: outputs/correctness_access_qwen35_0p8b_base/probe_state.npz
+output_dir: outputs/workspaces/domain_readout_qwen35_0p8b_base
+
+seed: 20260420
+rank: 8
+batch_size: 1
+train_steps: 200
+learning_rate: 0.0005
+weight_decay: 0.0001
+hidden_dropout: 0.0
+gate_scale: 12.0
+risk_threshold: 0.5
+ce_weight_floor: 0.25
+kl_weight: 0.02
+delta_weight: 0.0005
+entropy_floor: 4.0
+entropy_weight: 0.02
+max_input_tokens: 256
+eval_every: 10
+unified_name: unified
+log_level: INFO
+
+domains:
+  - name: instruct
+    source_path: data/domain_adaptation/raw/instruct_ultrachat_200k
+    source_format: ultrachat_200k
+    train_split: train_sft
+    eval_split: test_sft
+    max_train_examples: 2000
+    max_eval_examples: 256
+
+  - name: science
+    source_path: data/domain_adaptation/raw/science_sciq
+    source_format: sciq
+    train_split: train
+    eval_split: validation
+    max_train_examples: 2000
+    max_eval_examples: 256
+
+  - name: code
+    source_path: data/domain_adaptation/raw/code_magicoder_oss_instruct_75k
+    source_format: magicoder_oss
+    train_split: train
+    eval_split: heldout
+    max_train_examples: 2000
+    max_eval_examples: 256

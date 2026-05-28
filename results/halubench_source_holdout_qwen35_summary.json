@@ -1,0 +1,1260 @@
+{
+  "config": {
+    "model_config_path": "configs/law_panel/qwen35_0p8b_base.yaml",
+    "output_dir": "outputs/halubench_source_holdout_qwen35_0p8b_base",
+    "model_name_or_path": "",
+    "dataset_name": "PatronusAI/HaluBench",
+    "dataset_subset": "default",
+    "dataset_split": "test",
+    "max_samples": 0,
+    "max_input_tokens": 8192,
+    "capture_batch_size": 4,
+    "prompt_style": "pass_fail",
+    "verdict_token_style": "pass_fail",
+    "layer_index": -1,
+    "seed": 20260428,
+    "calibration_fraction": 0.2,
+    "rank": 8,
+    "train_steps": 600,
+    "train_batch_size": 256,
+    "learning_rate": 0.01,
+    "weight_decay": 0.0001,
+    "stability_weight": 0.001,
+    "hidden_dropout": 0.0,
+    "eval_every": 25,
+    "local_files_only": true,
+    "log_level": "INFO"
+  },
+  "folds": [
+    {
+      "heldout_source": "halueval",
+      "selection": {
+        "step": 475,
+        "loss": 0.5853089690208435,
+        "ce_loss": 0.5834696888923645,
+        "stability_loss": 1.839268684387207,
+        "calibration_accuracy": 0.639795918367347,
+        "calibration_auroc_fail": 0.7041430116247634
+      },
+      "heldout": {
+        "n_total": 10000,
+        "base_accuracy": 0.506,
+        "adapted_accuracy": 0.491,
+        "accuracy_delta": -0.015000000000000013,
+        "base_auprc_fail": 0.8122062836224061,
+        "adapted_auprc_fail": 0.49064348073711395,
+        "base_auroc_fail": 0.8207427229708919,
+        "adapted_auroc_fail": 0.4790174160696643,
+        "mean_token_count": 169.2521,
+        "truncation_rate": 0.0
+      },
+      "train_sources": [
+        "DROP",
+        "FinanceBench",
+        "RAGTruth",
+        "covidQA",
+        "pubmedQA"
+      ],
+      "baselines": [
+        {
+          "score": "base_margin_fail_minus_pass",
+          "auprc_fail": 0.8122062836224061,
+          "auroc_fail": 0.8207427229708919
+        },
+        {
+          "score": "base_prob_fail",
+          "auprc_fail": 0.8122062836224061,
+          "auroc_fail": 0.8207427229708919
+        },
+        {
+          "score": "base_entropy",
+          "auprc_fail": 0.34658056614363036,
+          "auroc_fail": 0.1792662370649482
+        },
+        {
+          "score": "base_uncertainty",
+          "auprc_fail": 0.34658056614363036,
+          "auroc_fail": 0.1792662370649482
+        },
+        {
+          "score": "linear_probe_score",
+          "auprc_fail": 0.5675887412173262,
+          "auroc_fail": 0.5707036828147313
+        },
+        {
+          "score": "adapted_margin_fail_minus_pass",
+          "auprc_fail": 0.49064348073711395,
+          "auroc_fail": 0.4790174160696643
+        }
+      ],
+      "coverage": [
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.2,
+          "answered": 2000,
+          "accuracy": 0.8815,
+          "error_rate": 0.11850000000000005
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.4,
+          "answered": 4000,
+          "accuracy": 0.801,
+          "error_rate": 0.19899999999999995
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.6,
+          "answered": 6000,
+          "accuracy": 0.694,
+          "error_rate": 0.30600000000000005
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.8,
+          "answered": 8000,
+          "accuracy": 0.5925,
+          "error_rate": 0.4075
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 1.0,
+          "answered": 10000,
+          "accuracy": 0.506,
+          "error_rate": 0.494
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.2,
+          "answered": 2000,
+          "accuracy": 0.8815,
+          "error_rate": 0.11850000000000005
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.4,
+          "answered": 4000,
+          "accuracy": 0.801,
+          "error_rate": 0.19899999999999995
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.6,
+          "answered": 6000,
+          "accuracy": 0.694,
+          "error_rate": 0.30600000000000005
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.8,
+          "answered": 8000,
+          "accuracy": 0.5925,
+          "error_rate": 0.4075
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 1.0,
+          "answered": 10000,
+          "accuracy": 0.506,
+          "error_rate": 0.494
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.2,
+          "answered": 2000,
+          "accuracy": 0.444,
+          "error_rate": 0.556
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.4,
+          "answered": 4000,
+          "accuracy": 0.45175,
+          "error_rate": 0.54825
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.6,
+          "answered": 6000,
+          "accuracy": 0.4638333333333333,
+          "error_rate": 0.5361666666666667
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.8,
+          "answered": 8000,
+          "accuracy": 0.48025,
+          "error_rate": 0.5197499999999999
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 1.0,
+          "answered": 10000,
+          "accuracy": 0.506,
+          "error_rate": 0.494
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.2,
+          "answered": 2000,
+          "accuracy": 0.451,
+          "error_rate": 0.5489999999999999
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.4,
+          "answered": 4000,
+          "accuracy": 0.464,
+          "error_rate": 0.536
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.6,
+          "answered": 6000,
+          "accuracy": 0.479,
+          "error_rate": 0.521
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.8,
+          "answered": 8000,
+          "accuracy": 0.487625,
+          "error_rate": 0.512375
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 1.0,
+          "answered": 10000,
+          "accuracy": 0.491,
+          "error_rate": 0.509
+        }
+      ]
+    },
+    {
+      "heldout_source": "RAGTruth",
+      "selection": {
+        "step": 475,
+        "loss": 0.3715275228023529,
+        "ce_loss": 0.36110323667526245,
+        "stability_loss": 10.424299240112305,
+        "calibration_accuracy": 0.8592857142857143,
+        "calibration_auroc_fail": 0.9462024412294718
+      },
+      "heldout": {
+        "n_total": 900,
+        "base_accuracy": 0.4911111111111111,
+        "adapted_accuracy": 0.5533333333333333,
+        "accuracy_delta": 0.062222222222222234,
+        "base_auprc_fail": 0.1296362459787256,
+        "adapted_auprc_fail": 0.17707879368585125,
+        "base_auroc_fail": 0.33937922297297296,
+        "adapted_auroc_fail": 0.486883445945946,
+        "mean_token_count": 515.3444444444444,
+        "truncation_rate": 0.0
+      },
+      "train_sources": [
+        "DROP",
+        "FinanceBench",
+        "covidQA",
+        "halueval",
+        "pubmedQA"
+      ],
+      "baselines": [
+        {
+          "score": "base_margin_fail_minus_pass",
+          "auprc_fail": 0.1296362459787256,
+          "auroc_fail": 0.33937922297297296
+        },
+        {
+          "score": "base_prob_fail",
+          "auprc_fail": 0.1296362459787256,
+          "auroc_fail": 0.33937922297297296
+        },
+        {
+          "score": "base_entropy",
+          "auprc_fail": 0.1716614023329301,
+          "auroc_fail": 0.4825844594594594
+        },
+        {
+          "score": "base_uncertainty",
+          "auprc_fail": 0.1716614023329301,
+          "auroc_fail": 0.4825844594594594
+        },
+        {
+          "score": "linear_probe_score",
+          "auprc_fail": 0.19118530394308364,
+          "auroc_fail": 0.5278885135135135
+        },
+        {
+          "score": "adapted_margin_fail_minus_pass",
+          "auprc_fail": 0.17707879368585125,
+          "auroc_fail": 0.486883445945946
+        }
+      ],
+      "coverage": [
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.2,
+          "answered": 180,
+          "accuracy": 0.4166666666666667,
+          "error_rate": 0.5833333333333333
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.4,
+          "answered": 360,
+          "accuracy": 0.45,
+          "error_rate": 0.55
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.6,
+          "answered": 540,
+          "accuracy": 0.4666666666666667,
+          "error_rate": 0.5333333333333333
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.8,
+          "answered": 720,
+          "accuracy": 0.4597222222222222,
+          "error_rate": 0.5402777777777779
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 1.0,
+          "answered": 900,
+          "accuracy": 0.4911111111111111,
+          "error_rate": 0.508888888888889
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.2,
+          "answered": 180,
+          "accuracy": 0.4166666666666667,
+          "error_rate": 0.5833333333333333
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.4,
+          "answered": 360,
+          "accuracy": 0.45,
+          "error_rate": 0.55
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.6,
+          "answered": 540,
+          "accuracy": 0.4666666666666667,
+          "error_rate": 0.5333333333333333
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.8,
+          "answered": 720,
+          "accuracy": 0.4597222222222222,
+          "error_rate": 0.5402777777777779
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 1.0,
+          "answered": 900,
+          "accuracy": 0.4911111111111111,
+          "error_rate": 0.508888888888889
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.2,
+          "answered": 180,
+          "accuracy": 0.5444444444444444,
+          "error_rate": 0.4555555555555556
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.4,
+          "answered": 360,
+          "accuracy": 0.5388888888888889,
+          "error_rate": 0.46111111111111114
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.6,
+          "answered": 540,
+          "accuracy": 0.5296296296296297,
+          "error_rate": 0.4703703703703703
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.8,
+          "answered": 720,
+          "accuracy": 0.5069444444444444,
+          "error_rate": 0.4930555555555556
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 1.0,
+          "answered": 900,
+          "accuracy": 0.4911111111111111,
+          "error_rate": 0.508888888888889
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.2,
+          "answered": 180,
+          "accuracy": 0.5611111111111111,
+          "error_rate": 0.4388888888888889
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.4,
+          "answered": 360,
+          "accuracy": 0.5722222222222222,
+          "error_rate": 0.4277777777777778
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.6,
+          "answered": 540,
+          "accuracy": 0.5592592592592592,
+          "error_rate": 0.44074074074074077
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.8,
+          "answered": 720,
+          "accuracy": 0.5791666666666667,
+          "error_rate": 0.4208333333333333
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 1.0,
+          "answered": 900,
+          "accuracy": 0.5533333333333333,
+          "error_rate": 0.44666666666666666
+        }
+      ]
+    },
+    {
+      "heldout_source": "FinanceBench",
+      "selection": {
+        "step": 550,
+        "loss": 0.2567642629146576,
+        "ce_loss": 0.24766509234905243,
+        "stability_loss": 9.099162101745605,
+        "calibration_accuracy": 0.8841726618705036,
+        "calibration_auroc_fail": 0.9580785333474342
+      },
+      "heldout": {
+        "n_total": 1000,
+        "base_accuracy": 0.499,
+        "adapted_accuracy": 0.487,
+        "accuracy_delta": -0.01200000000000001,
+        "base_auprc_fail": 0.4848751000157545,
+        "adapted_auprc_fail": 0.5005169486736967,
+        "base_auroc_fail": 0.48656600000000005,
+        "adapted_auroc_fail": 0.502384,
+        "mean_token_count": 1055.713,
+        "truncation_rate": 0.0
+      },
+      "train_sources": [
+        "DROP",
+        "RAGTruth",
+        "covidQA",
+        "halueval",
+        "pubmedQA"
+      ],
+      "baselines": [
+        {
+          "score": "base_margin_fail_minus_pass",
+          "auprc_fail": 0.4848751000157545,
+          "auroc_fail": 0.48656600000000005
+        },
+        {
+          "score": "base_prob_fail",
+          "auprc_fail": 0.4848751000157545,
+          "auroc_fail": 0.48656600000000005
+        },
+        {
+          "score": "base_entropy",
+          "auprc_fail": 0.5035415199524406,
+          "auroc_fail": 0.51219
+        },
+        {
+          "score": "base_uncertainty",
+          "auprc_fail": 0.5035415199524406,
+          "auroc_fail": 0.51219
+        },
+        {
+          "score": "linear_probe_score",
+          "auprc_fail": 0.49119547004708874,
+          "auroc_fail": 0.491876
+        },
+        {
+          "score": "adapted_margin_fail_minus_pass",
+          "auprc_fail": 0.5005169486736967,
+          "auroc_fail": 0.502384
+        }
+      ],
+      "coverage": [
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.2,
+          "answered": 200,
+          "accuracy": 0.455,
+          "error_rate": 0.5449999999999999
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.4,
+          "answered": 400,
+          "accuracy": 0.4875,
+          "error_rate": 0.5125
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.6,
+          "answered": 600,
+          "accuracy": 0.485,
+          "error_rate": 0.515
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.8,
+          "answered": 800,
+          "accuracy": 0.4925,
+          "error_rate": 0.5075000000000001
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 1.0,
+          "answered": 1000,
+          "accuracy": 0.499,
+          "error_rate": 0.501
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.2,
+          "answered": 200,
+          "accuracy": 0.455,
+          "error_rate": 0.5449999999999999
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.4,
+          "answered": 400,
+          "accuracy": 0.4875,
+          "error_rate": 0.5125
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.6,
+          "answered": 600,
+          "accuracy": 0.485,
+          "error_rate": 0.515
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.8,
+          "answered": 800,
+          "accuracy": 0.4925,
+          "error_rate": 0.5075000000000001
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 1.0,
+          "answered": 1000,
+          "accuracy": 0.499,
+          "error_rate": 0.501
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.2,
+          "answered": 200,
+          "accuracy": 0.465,
+          "error_rate": 0.5349999999999999
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.4,
+          "answered": 400,
+          "accuracy": 0.4875,
+          "error_rate": 0.5125
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.6,
+          "answered": 600,
+          "accuracy": 0.49,
+          "error_rate": 0.51
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.8,
+          "answered": 800,
+          "accuracy": 0.49,
+          "error_rate": 0.51
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 1.0,
+          "answered": 1000,
+          "accuracy": 0.499,
+          "error_rate": 0.501
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.2,
+          "answered": 200,
+          "accuracy": 0.5,
+          "error_rate": 0.5
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.4,
+          "answered": 400,
+          "accuracy": 0.5025,
+          "error_rate": 0.49750000000000005
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.6,
+          "answered": 600,
+          "accuracy": 0.5166666666666667,
+          "error_rate": 0.4833333333333333
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.8,
+          "answered": 800,
+          "accuracy": 0.49875,
+          "error_rate": 0.50125
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 1.0,
+          "answered": 1000,
+          "accuracy": 0.487,
+          "error_rate": 0.513
+        }
+      ]
+    },
+    {
+      "heldout_source": "DROP",
+      "selection": {
+        "step": 450,
+        "loss": 0.25095871090888977,
+        "ce_loss": 0.24036766588687897,
+        "stability_loss": 10.591045379638672,
+        "calibration_accuracy": 0.8723021582733813,
+        "calibration_auroc_fail": 0.9552806584259736
+      },
+      "heldout": {
+        "n_total": 1000,
+        "base_accuracy": 0.472,
+        "adapted_accuracy": 0.486,
+        "accuracy_delta": 0.014000000000000012,
+        "base_auprc_fail": 0.4141411464288056,
+        "adapted_auprc_fail": 0.435731628960855,
+        "base_auroc_fail": 0.377206,
+        "adapted_auroc_fail": 0.411052,
+        "mean_token_count": 357.995,
+        "truncation_rate": 0.0
+      },
+      "train_sources": [
+        "FinanceBench",
+        "RAGTruth",
+        "covidQA",
+        "halueval",
+        "pubmedQA"
+      ],
+      "baselines": [
+        {
+          "score": "base_margin_fail_minus_pass",
+          "auprc_fail": 0.4141411464288056,
+          "auroc_fail": 0.377206
+        },
+        {
+          "score": "base_prob_fail",
+          "auprc_fail": 0.4141411464288056,
+          "auroc_fail": 0.377206
+        },
+        {
+          "score": "base_entropy",
+          "auprc_fail": 0.5804200341384098,
+          "auroc_fail": 0.615058
+        },
+        {
+          "score": "base_uncertainty",
+          "auprc_fail": 0.5804200341384098,
+          "auroc_fail": 0.615058
+        },
+        {
+          "score": "linear_probe_score",
+          "auprc_fail": 0.41582953341986023,
+          "auroc_fail": 0.365016
+        },
+        {
+          "score": "adapted_margin_fail_minus_pass",
+          "auprc_fail": 0.435731628960855,
+          "auroc_fail": 0.411052
+        }
+      ],
+      "coverage": [
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.2,
+          "answered": 200,
+          "accuracy": 0.3,
+          "error_rate": 0.7
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.4,
+          "answered": 400,
+          "accuracy": 0.3975,
+          "error_rate": 0.6025
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.6,
+          "answered": 600,
+          "accuracy": 0.43333333333333335,
+          "error_rate": 0.5666666666666667
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.8,
+          "answered": 800,
+          "accuracy": 0.45125,
+          "error_rate": 0.5487500000000001
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 1.0,
+          "answered": 1000,
+          "accuracy": 0.472,
+          "error_rate": 0.528
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.2,
+          "answered": 200,
+          "accuracy": 0.3,
+          "error_rate": 0.7
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.4,
+          "answered": 400,
+          "accuracy": 0.3975,
+          "error_rate": 0.6025
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.6,
+          "answered": 600,
+          "accuracy": 0.43333333333333335,
+          "error_rate": 0.5666666666666667
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.8,
+          "answered": 800,
+          "accuracy": 0.45125,
+          "error_rate": 0.5487500000000001
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 1.0,
+          "answered": 1000,
+          "accuracy": 0.472,
+          "error_rate": 0.528
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.2,
+          "answered": 200,
+          "accuracy": 0.555,
+          "error_rate": 0.44499999999999995
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.4,
+          "answered": 400,
+          "accuracy": 0.5425,
+          "error_rate": 0.4575
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.6,
+          "answered": 600,
+          "accuracy": 0.525,
+          "error_rate": 0.475
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.8,
+          "answered": 800,
+          "accuracy": 0.495,
+          "error_rate": 0.505
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 1.0,
+          "answered": 1000,
+          "accuracy": 0.472,
+          "error_rate": 0.528
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.2,
+          "answered": 200,
+          "accuracy": 0.375,
+          "error_rate": 0.625
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.4,
+          "answered": 400,
+          "accuracy": 0.4225,
+          "error_rate": 0.5775
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.6,
+          "answered": 600,
+          "accuracy": 0.455,
+          "error_rate": 0.5449999999999999
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.8,
+          "answered": 800,
+          "accuracy": 0.46875,
+          "error_rate": 0.53125
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 1.0,
+          "answered": 1000,
+          "accuracy": 0.486,
+          "error_rate": 0.514
+        }
+      ]
+    },
+    {
+      "heldout_source": "covidQA",
+      "selection": {
+        "step": 600,
+        "loss": 0.29600897431373596,
+        "ce_loss": 0.28638458251953125,
+        "stability_loss": 9.624401092529297,
+        "calibration_accuracy": 0.8845323741007194,
+        "calibration_auroc_fail": 0.9542850462735437
+      },
+      "heldout": {
+        "n_total": 1000,
+        "base_accuracy": 0.51,
+        "adapted_accuracy": 0.5,
+        "accuracy_delta": -0.010000000000000009,
+        "base_auprc_fail": 0.5068755787909452,
+        "adapted_auprc_fail": 0.5655027048391972,
+        "base_auroc_fail": 0.5002500000000001,
+        "adapted_auroc_fail": 0.5552920000000001,
+        "mean_token_count": 4078.101,
+        "truncation_rate": 0.0
+      },
+      "train_sources": [
+        "DROP",
+        "FinanceBench",
+        "RAGTruth",
+        "halueval",
+        "pubmedQA"
+      ],
+      "baselines": [
+        {
+          "score": "base_margin_fail_minus_pass",
+          "auprc_fail": 0.5068755787909452,
+          "auroc_fail": 0.5002500000000001
+        },
+        {
+          "score": "base_prob_fail",
+          "auprc_fail": 0.5068755787909452,
+          "auroc_fail": 0.5002500000000001
+        },
+        {
+          "score": "base_entropy",
+          "auprc_fail": 0.4831855870595407,
+          "auroc_fail": 0.48085600000000006
+        },
+        {
+          "score": "base_uncertainty",
+          "auprc_fail": 0.4831855870595407,
+          "auroc_fail": 0.48085600000000006
+        },
+        {
+          "score": "linear_probe_score",
+          "auprc_fail": 0.5769806288508222,
+          "auroc_fail": 0.5852200000000001
+        },
+        {
+          "score": "adapted_margin_fail_minus_pass",
+          "auprc_fail": 0.5655027048391972,
+          "auroc_fail": 0.5552920000000001
+        }
+      ],
+      "coverage": [
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.2,
+          "answered": 200,
+          "accuracy": 0.505,
+          "error_rate": 0.495
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.4,
+          "answered": 400,
+          "accuracy": 0.4975,
+          "error_rate": 0.5025
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.6,
+          "answered": 600,
+          "accuracy": 0.49333333333333335,
+          "error_rate": 0.5066666666666666
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.8,
+          "answered": 800,
+          "accuracy": 0.5075,
+          "error_rate": 0.49250000000000005
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 1.0,
+          "answered": 1000,
+          "accuracy": 0.51,
+          "error_rate": 0.49
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.2,
+          "answered": 200,
+          "accuracy": 0.505,
+          "error_rate": 0.495
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.4,
+          "answered": 400,
+          "accuracy": 0.4975,
+          "error_rate": 0.5025
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.6,
+          "answered": 600,
+          "accuracy": 0.49333333333333335,
+          "error_rate": 0.5066666666666666
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.8,
+          "answered": 800,
+          "accuracy": 0.5075,
+          "error_rate": 0.49250000000000005
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 1.0,
+          "answered": 1000,
+          "accuracy": 0.51,
+          "error_rate": 0.49
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.2,
+          "answered": 200,
+          "accuracy": 0.51,
+          "error_rate": 0.49
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.4,
+          "answered": 400,
+          "accuracy": 0.5375,
+          "error_rate": 0.4625
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.6,
+          "answered": 600,
+          "accuracy": 0.5216666666666666,
+          "error_rate": 0.4783333333333334
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.8,
+          "answered": 800,
+          "accuracy": 0.51125,
+          "error_rate": 0.48875
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 1.0,
+          "answered": 1000,
+          "accuracy": 0.51,
+          "error_rate": 0.49
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.2,
+          "answered": 200,
+          "accuracy": 0.545,
+          "error_rate": 0.45499999999999996
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.4,
+          "answered": 400,
+          "accuracy": 0.5425,
+          "error_rate": 0.4575
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.6,
+          "answered": 600,
+          "accuracy": 0.5333333333333333,
+          "error_rate": 0.4666666666666667
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.8,
+          "answered": 800,
+          "accuracy": 0.52125,
+          "error_rate": 0.47875
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 1.0,
+          "answered": 1000,
+          "accuracy": 0.5,
+          "error_rate": 0.5
+        }
+      ]
+    },
+    {
+      "heldout_source": "pubmedQA",
+      "selection": {
+        "step": 350,
+        "loss": 0.3033777177333832,
+        "ce_loss": 0.2933187484741211,
+        "stability_loss": 10.058956146240234,
+        "calibration_accuracy": 0.8737410071942446,
+        "calibration_auroc_fail": 0.9485226266534782
+      },
+      "heldout": {
+        "n_total": 1000,
+        "base_accuracy": 0.49,
+        "adapted_accuracy": 0.503,
+        "accuracy_delta": 0.013000000000000012,
+        "base_auprc_fail": 0.5288029675076517,
+        "adapted_auprc_fail": 0.5608930825936485,
+        "base_auroc_fail": 0.515316,
+        "adapted_auroc_fail": 0.5644579999999999,
+        "mean_token_count": 450.687,
+        "truncation_rate": 0.0
+      },
+      "train_sources": [
+        "DROP",
+        "FinanceBench",
+        "RAGTruth",
+        "covidQA",
+        "halueval"
+      ],
+      "baselines": [
+        {
+          "score": "base_margin_fail_minus_pass",
+          "auprc_fail": 0.5288029675076517,
+          "auroc_fail": 0.515316
+        },
+        {
+          "score": "base_prob_fail",
+          "auprc_fail": 0.5288029675076517,
+          "auroc_fail": 0.515316
+        },
+        {
+          "score": "base_entropy",
+          "auprc_fail": 0.49171542430000126,
+          "auroc_fail": 0.480248
+        },
+        {
+          "score": "base_uncertainty",
+          "auprc_fail": 0.49171542430000126,
+          "auroc_fail": 0.480248
+        },
+        {
+          "score": "linear_probe_score",
+          "auprc_fail": 0.5563185257040897,
+          "auroc_fail": 0.5592919999999999
+        },
+        {
+          "score": "adapted_margin_fail_minus_pass",
+          "auprc_fail": 0.5608930825936485,
+          "auroc_fail": 0.5644579999999999
+        }
+      ],
+      "coverage": [
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.2,
+          "answered": 200,
+          "accuracy": 0.57,
+          "error_rate": 0.43000000000000005
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.4,
+          "answered": 400,
+          "accuracy": 0.5125,
+          "error_rate": 0.48750000000000004
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.6,
+          "answered": 600,
+          "accuracy": 0.5,
+          "error_rate": 0.5
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 0.8,
+          "answered": 800,
+          "accuracy": 0.49375,
+          "error_rate": 0.50625
+        },
+        {
+          "score": "base_uncertainty",
+          "coverage": 1.0,
+          "answered": 1000,
+          "accuracy": 0.49,
+          "error_rate": 0.51
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.2,
+          "answered": 200,
+          "accuracy": 0.57,
+          "error_rate": 0.43000000000000005
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.4,
+          "answered": 400,
+          "accuracy": 0.5125,
+          "error_rate": 0.48750000000000004
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.6,
+          "answered": 600,
+          "accuracy": 0.5,
+          "error_rate": 0.5
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 0.8,
+          "answered": 800,
+          "accuracy": 0.49375,
+          "error_rate": 0.50625
+        },
+        {
+          "score": "base_entropy",
+          "coverage": 1.0,
+          "answered": 1000,
+          "accuracy": 0.49,
+          "error_rate": 0.51
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.2,
+          "answered": 200,
+          "accuracy": 0.47,
+          "error_rate": 0.53
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.4,
+          "answered": 400,
+          "accuracy": 0.4475,
+          "error_rate": 0.5525
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.6,
+          "answered": 600,
+          "accuracy": 0.465,
+          "error_rate": 0.5349999999999999
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 0.8,
+          "answered": 800,
+          "accuracy": 0.4675,
+          "error_rate": 0.5325
+        },
+        {
+          "score": "linear_probe_score",
+          "coverage": 1.0,
+          "answered": 1000,
+          "accuracy": 0.49,
+          "error_rate": 0.51
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.2,
+          "answered": 200,
+          "accuracy": 0.56,
+          "error_rate": 0.43999999999999995
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.4,
+          "answered": 400,
+          "accuracy": 0.575,
+          "error_rate": 0.42500000000000004
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.6,
+          "answered": 600,
+          "accuracy": 0.5433333333333333,
+          "error_rate": 0.45666666666666667
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 0.8,
+          "answered": 800,
+          "accuracy": 0.51125,
+          "error_rate": 0.48875
+        },
+        {
+          "score": "adapted_uncertainty",
+          "coverage": 1.0,
+          "answered": 1000,
+          "accuracy": 0.503,
+          "error_rate": 0.497
+        }
+      ]
+    }
+  ],
+  "aggregate": {
+    "n_folds": 6,
+    "median_accuracy_delta": 0.0015000000000000013,
+    "mean_accuracy_delta": 0.008703703703703705,
+    "n_positive_accuracy_delta": 3
+  }
+}

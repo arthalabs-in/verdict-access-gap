@@ -1,0 +1,17 @@
+{
+  "best_layer": 23,
+  "pred_pass_n_confirmatory": 1200,
+  "probe_auprc_confirmatory": 0.8661686276666102,
+  "readout_auprc_confirmatory": 0.45535671987455045,
+  "probe_auroc_confirmatory": 0.8813167822057668,
+  "readout_auroc_confirmatory": 0.5217408326085923,
+  "delta_auprc_confirmatory": 0.4108119077920597,
+  "delta_auprc_p": 0.0004997501249375312,
+  "discovery_delta_auprc": 0.4096672726796983,
+  "matched_pairs": 551,
+  "decoupled_quadrant_enrichment": 4.3999999999999995,
+  "decoupled_quadrant_fisher_p": 6.926654958684588e-100,
+  "false_pass_decoupled_rate": 0.7985480943738656,
+  "true_pass_decoupled_rate": 0.18148820326678766,
+  "clause_a_pass": true
+}
